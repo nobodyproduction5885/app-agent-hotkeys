@@ -1,0 +1,78 @@
+version: 1
+
+project:
+  id: example-node-react
+  title: Example Node React App
+
+actions:
+  project.open:
+    title: Open project
+    description: Open the project folder in its associated editor.
+    type: open
+    target: .
+    aliases: [open, workspace]
+    tags: [project]
+    agent_safe: true
+
+  project.start:
+    title: Start development server
+    description: Run Vite as a managed local service.
+    type: command
+    program: pnpm
+    args: [dev]
+    working_directory: .
+    mode: service
+    startup_grace_seconds: 1
+    aliases: [dev, start]
+    tags: [node, development, service]
+    shortcut: Ctrl+Alt+1
+    agent_safe: true
+
+  project.typecheck:
+    title: Run type checking
+    type: command
+    program: pnpm
+    args: [typecheck]
+    working_directory: .
+    timeout_seconds: 600
+    tags: [node, types, validation]
+    agent_safe: true
+
+  project.test:
+    title: Run test suite
+    type: command
+    program: pnpm
+    args: [test]
+    working_directory: .
+    timeout_seconds: 900
+    tags: [node, test, validation]
+    shortcut: Ctrl+Alt+2
+    agent_safe: true
+    success:
+      exit_codes: [0]
+
+  project.build:
+    title: Build production bundle
+    type: command
+    program: pnpm
+    args: [build]
+    working_directory: .
+    timeout_seconds: 1200
+    tags: [node, build, validation]
+    agent_safe: true
+    success:
+      exit_codes: [0]
+      files_exist: [dist]
+
+  project.validate:
+    title: Validate project
+    description: Run type checking, tests, and the production build in order.
+    type: sequence
+    steps:
+      - project.typecheck
+      - project.test
+      - project.build
+    aliases: [validate, check]
+    tags: [validation, sequence]
+    shortcut: Ctrl+Alt+3
+    agent_safe: true

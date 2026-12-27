@@ -1,0 +1,50 @@
+version: 1
+
+project:
+  id: example-python-mcp
+  title: Example Python MCP
+
+actions:
+  project.open:
+    title: Open project
+    type: open
+    target: .
+    agent_safe: true
+
+  project.test:
+    title: Run pytest
+    type: command
+    program: python
+    args: [-m, pytest, -q]
+    working_directory: .
+    timeout_seconds: 900
+    tags: [python, test, validation]
+    agent_safe: true
+
+  project.lint:
+    title: Run Ruff
+    type: command
+    program: python
+    args: [-m, ruff, check, .]
+    working_directory: .
+    timeout_seconds: 600
+    tags: [python, lint, validation]
+    agent_safe: true
+
+  mcp.start:
+    title: Start MCP server
+    type: command
+    program: python
+    args: [-m, server]
+    working_directory: .
+    mode: service
+    startup_grace_seconds: 2
+    tags: [python, mcp, service]
+    agent_safe: true
+
+  project.validate:
+    title: Validate project
+    type: sequence
+    steps: [project.lint, project.test]
+    tags: [validation, sequence]
+    agent_safe: true

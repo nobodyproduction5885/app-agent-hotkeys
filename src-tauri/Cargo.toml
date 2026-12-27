@@ -1,0 +1,60 @@
+[package]
+name = "agent-hotkeys"
+version = "0.1.2"
+description = "Project-scoped action palette for humans and computer-using agents"
+
+edition = "2021"
+rust-version = "1.88.0"
+license = "Proprietary"
+
+[features]
+default = []
+native-acceptance = ["dep:tauri-plugin-wdio-webdriver"]
+
+[lib]
+name = "agent_hotkeys_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.6.3", features = [] }
+
+[dependencies]
+async-recursion = "1.1"
+chrono = { version = "0.4", features = ["serde", "clock"] }
+dunce = "1.0"
+futures = "0.3"
+hex = "0.4"
+opener = "0.8.5"
+parking_lot = "0.12"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = { package = "serde_yaml_ng", version = "0.10.0" }
+sha2 = "0.11.0"
+tauri = { version = "2.11.5", features = ["tray-icon"] }
+tauri-plugin-dialog = "2.7.2"
+tauri-plugin-global-shortcut = "2.3.2"
+tauri-plugin-opener = "2.5.4"
+tauri-plugin-single-instance = "2.4.3"
+thiserror = "2"
+tokio = { version = "1", features = ["fs", "io-util", "macros", "process", "rt-multi-thread", "sync", "time"] }
+tokio-util = { version = "0.7", features = ["rt"] }
+url = "2"
+uuid = { version = "1", features = ["serde", "v4"] }
+which = "8.0.0"
+
+regex = "1"
+tauri-plugin-wdio-webdriver = { version = "=1.4.0", optional = true }
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.55.0"
+
+[dev-dependencies]
+tempfile = "3"
+tauri = { version = "2.11.5", features = ["test"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

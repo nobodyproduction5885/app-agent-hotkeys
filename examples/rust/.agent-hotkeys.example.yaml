@@ -1,0 +1,42 @@
+version: 1
+
+project:
+  id: example-rust
+  title: Example Rust Project
+
+actions:
+  project.open:
+    title: Open project
+    type: open
+    target: .
+    agent_safe: true
+
+  project.test:
+    title: Run Cargo tests
+    type: command
+    program: cargo
+    args: [test, --all-targets]
+    timeout_seconds: 1200
+    agent_safe: true
+
+  project.lint:
+    title: Run Clippy
+    type: command
+    program: cargo
+    args: [clippy, --all-targets, --, -D, warnings]
+    timeout_seconds: 1200
+    agent_safe: true
+
+  project.build:
+    title: Build all targets
+    type: command
+    program: cargo
+    args: [build, --all-targets]
+    timeout_seconds: 1200
+    agent_safe: true
+
+  project.validate:
+    title: Validate project
+    type: sequence
+    steps: [project.lint, project.test, project.build]
+    agent_safe: true

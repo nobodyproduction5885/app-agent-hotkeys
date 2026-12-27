@@ -1,0 +1,52 @@
+version: 1
+
+project:
+  id: __PROJECT_ID__
+  title: Agent Hotkeys Native Acceptance __RUN_ID__
+
+actions:
+  acceptance.direct:
+    title: Direct shortcut proof
+    description: Disposable exactly-once direct shortcut acceptance action.
+    type: command
+    program: pwsh
+    args:
+      - -NoLogo
+      - -NoProfile
+      - -ExecutionPolicy
+      - Bypass
+      - -File
+      - scripts/direct.ps1
+    working_directory: .
+    timeout_seconds: 30
+    shortcut: Ctrl+Alt+9
+    agent_safe: true
+    success:
+      exit_codes: [0]
+      stdout_contains:
+        - NATIVE_DIRECT_OK
+      files_exist:
+        - artifacts/direct.log
+
+  acceptance.confirm:
+    title: Confirmation lifecycle proof
+    description: Disposable confirmation and stale-context acceptance action.
+    type: command
+    program: pwsh
+    args:
+      - -NoLogo
+      - -NoProfile
+      - -ExecutionPolicy
+      - Bypass
+      - -File
+      - scripts/confirm.ps1
+    working_directory: .
+    timeout_seconds: 30
+    agent_safe: true
+    confirmation_required: true
+    success:
+      exit_codes: [0]
+      stdout_contains:
+        - NATIVE_CONFIRM_OK
+      files_exist:
+        - artifacts/confirm.log

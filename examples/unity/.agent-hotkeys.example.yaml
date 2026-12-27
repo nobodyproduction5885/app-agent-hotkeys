@@ -1,0 +1,68 @@
+version: 1
+
+project:
+  id: example-unity-project
+  title: Example Unity Project
+
+actions:
+  unity.open:
+    title: Open Unity project
+    description: UNITY_EDITOR must point to Unity.exe on this machine.
+    type: command
+    program: ${env.UNITY_EDITOR}
+    args: [-projectPath, "${project.root}"]
+    mode: service
+    startup_grace_seconds: 3
+    tags: [unity, editor, service]
+    agent_safe: true
+
+  unity.test.editmode:
+    title: Run EditMode tests
+    type: command
+    program: ${env.UNITY_EDITOR}
+    args:
+      - -batchmode
+      - -quit
+      - -projectPath
+      - ${project.root}
+      - -runTests
+      - -testPlatform
+      - editmode
+      - -testResults
+      - ${project.root}/Library/AgentHotkeys/editmode-results.xml
+    timeout_seconds: 3600
+    tags: [unity, test, validation]
+    agent_safe: true
+    success:
+      exit_codes: [0]
+      files_exist:
+        - Library/AgentHotkeys/editmode-results.xml
+
+  unity.test.playmode:
+    title: Run PlayMode tests
+    type: command
+    program: ${env.UNITY_EDITOR}
+    args:
+      - -batchmode
+      - -quit
+      - -projectPath
+      - ${project.root}
+      - -runTests
+      - -testPlatform
+      - playmode
+      - -testResults
+      - ${project.root}/Library/AgentHotkeys/playmode-results.xml
+    timeout_seconds: 3600
+    tags: [unity, test, validation]
+    agent_safe: true
+
+  unity.reset-library:
+    title: Delete Unity Library cache
+    description: Example human-only destructive action; replace with a reviewed local script.
+    type: command
+    program: pwsh
+    args: [-NoProfile, -File, scripts/reset-unity-library.ps1]
+    timeout_seconds: 1200
+    tags: [unity, destructive]
+    agent_safe: false
+    confirmation_required: true

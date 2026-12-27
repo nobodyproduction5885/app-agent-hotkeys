@@ -1,0 +1,116 @@
+version: 1
+
+project:
+  id: agent-hotkeys-smoke-project
+  title: Agent Hotkeys Smoke Project
+# Disposable native executor acceptance fixture.
+
+actions:
+  smoke.pass:
+    title: Pass and create an artifact
+    description: Writes predictable output and creates artifacts/pass.txt.
+    type: command
+    program: pwsh
+    args:
+      - -NoLogo
+      - -NoProfile
+      - -ExecutionPolicy
+      - Bypass
+      - -File
+      - scripts/pass.ps1
+    working_directory: .
+    timeout_seconds: 30
+    agent_safe: true
+    success:
+      exit_codes: [0]
+      stdout_contains:
+        - SMOKE_PASS
+      files_exist:
+        - artifacts/pass.txt
+
+  smoke.fail:
+    title: Produce a controlled failure
+    type: command
+    program: pwsh
+    args:
+      - -NoLogo
+      - -NoProfile
+      - -ExecutionPolicy
+      - Bypass
+      - -File
+      - scripts/fail.ps1
+    working_directory: .
+    timeout_seconds: 30
+    agent_safe: true
+    success:
+      exit_codes: [0]
+
+  smoke.wait:
+    title: Wait for cancellation
+    description: Use this action to verify timeout and cancel behavior.
+    type: command
+    program: pwsh
+    args:
+      - -NoLogo
+      - -NoProfile
+      - -ExecutionPolicy
+      - Bypass
+      - -File
+      - scripts/wait.ps1
+    working_directory: .
+    timeout_seconds: 15
+    agent_safe: true
+
+  smoke.service:
+    title: Start heartbeat service
+    type: command
+    program: pwsh
+    args:
+      - -NoLogo
+      - -NoProfile
+      - -ExecutionPolicy
+      - Bypass
+      - -File
+      - scripts/service.ps1
+    working_directory: .
+    mode: service
+    startup_grace_seconds: 2
+    agent_safe: true
+
+  smoke.open-artifacts:
+    title: Open artifact folder
+    type: open
+    target: artifacts
+    agent_safe: true
+
+  smoke.sequence:
+    title: Run pass action and open artifacts
+    type: sequence
+    steps:
+      - smoke.pass
+      - smoke.open-artifacts
+    agent_safe: true
+
+  smoke.sequence-fail:
+    title: Stop a sequence after a controlled failure
+    description: Verifies that a failed step prevents later steps from running.
+    type: sequence
+    steps:
+      - smoke.pass
+      - smoke.fail
+      - smoke.open-artifacts
+    agent_safe: true
+
+  smoke.human-only:
+    title: Human-only confirmed action
+    type: command
+    program: pwsh
+    args:
+      - -NoLogo
+      - -NoProfile
+      - -Command
+      - Write-Output 'HUMAN_ONLY_OK'
+    working_directory: .
+    timeout_seconds: 30
+    agent_safe: false
+    confirmation_required: true
