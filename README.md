@@ -20,7 +20,7 @@ Use fictional inputs in a separate workspace. Keep credentials, personal data, e
 
 ## Check the source
 
-Use Node 24.18 or a compatible later 24.x release and `pnpm@12.11.2`. See [package scripts](package.json) for the available checks. Start in a clean checkout at the repository root.
+Use Node 24.22.1 or a compatible later 24.x release and `pnpm@12.11.2`. See [package scripts](package.json) for the available checks. Start in a clean checkout at the repository root.
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts
