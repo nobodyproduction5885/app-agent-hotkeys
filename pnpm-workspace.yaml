@@ -2,3 +2,12 @@ packages:
   - .
 
 storeDir: .pnpm-store
+
+overrides:
+  'brace-expansion@5': 5.1.6
+  'cross-spawn@7': 7.1.2
+  'ip-address@10': 10.7.8
+  'undici@6': 6.29.2
+  'undici@7': 7.30.5
+  'ws@8': 8.23.4
+  'zod@4': 4.6.7

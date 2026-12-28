@@ -1,25 +1,34 @@
 # Agent Hotkeys
 
-Invoke Windows desktop actions with configurable keyboard shortcuts.
+**Developer tool** · Source under review
 
-## Source overview
+Configure keyboard shortcuts for Windows desktop actions with a structured action manifest.
 
-The workspace includes `src/`, `src-tauri/`, `tests/`, `examples/`.
+[Current scope](docs/STATUS.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
-See `package.json`, `src-tauri/Cargo.toml` for dependencies and toolchain settings.
+## Try a small example
 
-This source snapshot is under review. Some assets, datasets and local configuration may be absent. The checks below cover selected components. Full runtime behavior remains unverified.
+Start with [`examples/node-react/.agent-hotkeys.example.yaml`](examples/node-react/.agent-hotkeys.example.yaml).
 
-## Local data
+Read the example accelerator and target before enabling it. Try a harmless shortcut, check a duplicate registration and unregister it before leaving the test session.
 
-Keep personal workspaces, browser profiles, credentials, backups and exports outside this checkout. Use fictional test inputs. Review changes in a separate copy before sharing. Ignore rules cannot protect tracked files.
+## Scope and data
 
+Start with an action that has no side effects. A web build does not verify Windows shortcut registration or collision handling.
 
-## Source checks
+Use fictional inputs in a separate workspace. Keep credentials, personal data, exports and backups outside the checkout.
 
-- Install dependencies with npm ci --ignore-scripts and run npm run build.
-- Check Rust with cargo check --locked --manifest-path src-tauri/Cargo.toml after preparing any desktop resources. This does not produce an installer.
+## Check the source
+
+Use Node 24.18 or a compatible later 24.x release and `pnpm@12.11.2`. See [package scripts](package.json) for the available checks. Start in a clean checkout at the repository root.
+
+```sh
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm run build
+```
+
+These checks cover selected components. See [validation boundaries](docs/STATUS.md) before using the results to assess a release.
 
 ## License
 
-Source-available evaluation. See the root license file for the applicable terms. Third-party material retains its own terms.
+[Source-available evaluation](LICENSE) applies to the original project material. Third-party components retain their own terms.
