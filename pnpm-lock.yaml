@@ -182,6 +182,9 @@ overrides:
   css-what@6: 8.1.0
   glob@13: 14.0.9
 
+patchedDependencies:
+  domutils@4.1.2: 19780a8138196c277ecc159fdec7dab70945b6077ac518f879dba64049fa60f9
+
 importers:
 
   .:
@@ -4055,14 +4058,14 @@ snapshots:
       css-what: 8.1.0
       domelementtype: 2.3.0
       domhandler: 5.0.3
-      domutils: 4.1.2
+      domutils: 4.1.2(patch_hash=19780a8138196c277ecc159fdec7dab70945b6077ac518f879dba64049fa60f9)
 
   cheerio@1.2.0:
     dependencies:
       cheerio-select: 2.1.0
       dom-serializer: 2.0.0
       domhandler: 5.0.3
-      domutils: 4.1.2
+      domutils: 4.1.2(patch_hash=19780a8138196c277ecc159fdec7dab70945b6077ac518f879dba64049fa60f9)
       encoding-sniffer: 0.2.1
       htmlparser2: 10.1.0
       parse5: 8.1.1
@@ -4149,7 +4152,7 @@ snapshots:
       boolbase: 1.0.0
       css-what: 8.1.0
       domhandler: 5.0.3
-      domutils: 4.1.2
+      domutils: 4.1.2(patch_hash=19780a8138196c277ecc159fdec7dab70945b6077ac518f879dba64049fa60f9)
       nth-check: 2.1.1
 
   css-shorthand-properties@1.1.2: {}
@@ -4207,7 +4210,7 @@ snapshots:
     dependencies:
       domelementtype: 3.0.0
 
-  domutils@4.1.2:
+  domutils@4.1.2(patch_hash=19780a8138196c277ecc159fdec7dab70945b6077ac518f879dba64049fa60f9):
     dependencies:
       dom-serializer: 3.2.0
       domelementtype: 3.0.0
@@ -4526,7 +4529,7 @@ snapshots:
     dependencies:
       domelementtype: 2.3.0
       domhandler: 5.0.3
-      domutils: 4.1.2
+      domutils: 4.1.2(patch_hash=19780a8138196c277ecc159fdec7dab70945b6077ac518f879dba64049fa60f9)
       entities: 7.0.1
 
   https-proxy-agent@9.1.1(supports-color@8.1.1):

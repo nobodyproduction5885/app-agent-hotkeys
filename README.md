@@ -29,6 +29,8 @@ pnpm run build
 
 These checks cover selected components. See [validation boundaries](docs/STATUS.md) before using the results to assess a release.
 
+Use pnpm for the browser harness. Its [compatibility patch](patches/domutils@4.1.2.patch) makes the node predicates from domhandler available to the selector adapter in WebdriverIO. npm alone does not apply that patch.
+
 ## License
 
 [Source-available evaluation](LICENSE) applies to the original project material. Third-party components retain their own terms.
