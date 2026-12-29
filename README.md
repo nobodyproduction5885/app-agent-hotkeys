@@ -24,8 +24,10 @@ Use Node 24.22.1 or a compatible later 24.x release and `pnpm@12.11.2`. See [pac
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts
-pnpm run build
+pnpm run check:public
 ```
+
+Runs type checks, lint, unit tests and a web build. Native keyboard, driver and desktop acceptance remain separate. This command uses the checked-out source and its declared dependencies. It needs no additional repository access.
 
 These checks cover selected components. See [validation boundaries](docs/STATUS.md) before using the results to assess a release.
 

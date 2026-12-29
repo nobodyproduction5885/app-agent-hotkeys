@@ -5,6 +5,7 @@
   "description": "Windows-first project action palette for humans and computer-using agents.",
   "type": "module",
   "scripts": {
+    "check:public": "corepack pnpm run check",
     "dev": "vite",
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b --pretty false",
